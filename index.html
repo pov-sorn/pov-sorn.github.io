@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pov Sorn</title>
+<meta name="description" content="Pov Sorn, Master's student in Data Science at ITC, working on Khmer NLP and mathematical reasoning.">
+<style>
+  :root { --text:#3d4144; --muted:#6f777d; --line:#e4e6e8; --link:#1f6f94; --bg:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Khmer", sans-serif; }
+  a { color:var(--link); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  nav { border-bottom:1px solid var(--line); }
+  nav div, .page, footer { max-width:1000px; margin:0 auto; padding-left:20px; padding-right:20px; }
+  nav div { display:flex; flex-wrap:wrap; gap:6px 24px; padding-top:14px; padding-bottom:14px; }
+  nav a { color:var(--text); }
+  nav a:first-child { font-weight:700; margin-right:auto; }
+  .page { display:grid; grid-template-columns:220px 1fr; gap:48px; padding-top:36px; }
+  aside { align-self:start; }
+  .avatar { width:170px; height:170px; border-radius:50%; border:1px solid var(--line);
+            background:#eef3f5; display:grid; place-items:center; overflow:hidden;
+            font-size:44px; color:var(--link); position:relative; }
+  .avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  aside h1 { font-size:1.35rem; margin:16px 0 4px; }
+  aside p { margin:2px 0; color:var(--muted); font-size:.92rem; }
+  aside ul { list-style:none; padding:0; margin:14px 0; font-size:.92rem; }
+  h2 { font-size:1.35rem; border-bottom:1px solid var(--line); padding-bottom:6px; margin:36px 0 14px; }
+  main > section:first-child h2 { margin-top:0; }
+  h3 { font-size:1.05rem; margin:20px 0 2px; }
+  h3 + p { margin-top:4px; }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:16px; padding-bottom:24px;
+           color:var(--muted); font-size:.85rem; }
+  @media (max-width:720px) {
+    .page { grid-template-columns:1fr; gap:24px; }
+    aside { text-align:center; }
+    .avatar { margin:0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div>
+  <a href="#">Pov Sorn (សន ពៅ)</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#highschoolmath">គណិតវិទ្យា</a>
+</div></nav>
+
+<div class="page">
+  <aside>
+    <!-- Put a square photo named photo.jpg next to this file. "PS" shows until you do. -->
+    <div class="avatar">PS<img src="photo.jpg" alt="Photo of Pov Sorn" onerror="this.remove()"></div>
+    <h1>Pov Sorn</h1>
+    <p>Master's Student in Data Science</p>
+    <p>Institute of Technology of Cambodia</p>
+    <p>Phnom Penh, Cambodia</p>
+    <ul>
+      <li><a href="https://github.com/pov-sorn">GitHub</a></li>
+      <!-- Add your own links, then remove these comment marks.
+      <li><a href="mailto:YOUR_EMAIL">Email</a></li>
+      <li><a href="YOUR_LINKEDIN_URL">LinkedIn</a></li>
+      -->
+    </ul>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I am a <strong>Master's student in Data Science</strong> at the Institute of Technology of Cambodia (ITC).
+      My work is on <strong>Khmer natural language processing</strong> and language AI for low-resource languages,
+      with a focus on <strong>mathematical reasoning</strong>.</p>
+  
+    </section>
+
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <h3>Khmer-MWP</h3>
+      <p>Dataset and evaluation code for Khmer math word problems.</p>
+
+      <h3>ChamNaot</h3>
+      <p>Fine-tuned models for Khmer math word problems, evaluated on numerical accuracy, ROUGE-L and
+      cosine similarity, with a Gradio demo.</p>
+    </section>
+
+
+    <section id="highschoolmath">
+      <h2>គណិតវិទ្យាកម្រិតវិទ្យាល័យ</h2>
+      <h3><a href="https://github.com/pov-sorn/High-School-Math">គណិតវិទ្យាកម្រិតវិទ្យាល័យ</a></h3>
+      <p>គណិតវិទ្យាថ្នាក់ទី៧ ដល់ទី ១២</p>
+      <h3><a href="https://github.com/pov-sorn/g10-lectures">មេរៀនគណិតវិទ្យាថ្នាក់ទី១០</a></h3>
+      <p>មេរៀន និងតេស្ត</p>
+    </section>
+  </main>
+</div>
+
+<footer>&copy; 2026 Pov Sorn</footer>
+</body>
+</html>

@@ -60,7 +60,7 @@
   .card:hover, .card:focus-visible { text-decoration:none; transform:translateY(-3px); box-shadow:0 8px 20px rgba(27,58,138,.13); }
   .card h2 { margin:0 0 10px; border:0; padding:0; color:var(--c); line-height:1.8; }
   .card .stats b { color:var(--c); }
-  .card.empty { --c:#9aa3ad; }
+  .card.empty { --c:#9aa3ad !important; }
   .soon { display:inline-block; color:var(--muted); background:#eef1f5; border-radius:30px; padding:2px 14px; font-size:.88rem; }
   .card.empty .soon { margin:12px 0 13px; }
   @media (prefers-reduced-motion:reduce) { .card { transition:none; } }
@@ -79,29 +79,29 @@
     <h1>គណិតវិទ្យា</h1>
     <p>ថ្នាក់ទី៧ ដល់ទី១២</p>
   </header>
-  <ul class="stats total"><li><b>២</b><span>ជំពូក</span></li><li><b>១</b><span>មេរៀន</span></li><li><b>៤</b><span>តេស្ត</span></li></ul>
+  <ul class="stats total"><li><b>២</b><span>ជំពូក</span></li><li><b>១</b><span>មេរៀន</span></li><li><b>៥</b><span>តេស្ត</span></li></ul>
   <div class="grades">
-    <a class="card empty" href="grade7.html">
+    <a class="card empty" style="--c:#0f766e" href="grade7.html">
       <h2>ថ្នាក់ទី៧</h2>
       <span class="soon">ឆាប់ៗនេះ</span>
     </a>
-    <a class="card empty" href="grade8.html">
+    <a class="card empty" style="--c:#047857" href="grade8.html">
       <h2>ថ្នាក់ទី៨</h2>
       <span class="soon">ឆាប់ៗនេះ</span>
     </a>
-    <a class="card empty" href="grade9.html">
+    <a class="card empty" style="--c:#1d4ed8" href="grade9.html">
       <h2>ថ្នាក់ទី៩</h2>
       <span class="soon">ឆាប់ៗនេះ</span>
     </a>
     <a class="card" style="--c:#6f42c1" href="grade10.html">
       <h2>ថ្នាក់ទី១០</h2>
-      <ul class="stats "><li><b>២</b><span>ជំពូក</span></li><li><b>១</b><span>មេរៀន</span></li><li><b>៤</b><span>តេស្ត</span></li></ul>
+      <ul class="stats "><li><b>២</b><span>ជំពូក</span></li><li><b>១</b><span>មេរៀន</span></li><li><b>៥</b><span>តេស្ត</span></li></ul>
     </a>
-    <a class="card empty" href="grade11.html">
+    <a class="card empty" style="--c:#be185d" href="grade11.html">
       <h2>ថ្នាក់ទី១១</h2>
       <span class="soon">ឆាប់ៗនេះ</span>
     </a>
-    <a class="card empty" href="grade12.html">
+    <a class="card empty" style="--c:#c2410c" href="grade12.html">
       <h2>ថ្នាក់ទី១២</h2>
       <span class="soon">ឆាប់ៗនេះ</span>
     </a>
@@ -109,5 +109,47 @@
 </main>
 
 <footer>&copy; 2026 Pov Sorn</footer>
+<script>
+/* Counts chapters, lessons and tests from each grade page, so the numbers update by themselves.
+   The numbers written in this file are only shown if a grade page cannot be loaded. */
+(async function () {
+  const km = n => String(n).replace(/\d/g, d => "០១២៣៤៥៦៧៨៩"[d]);
+  const words = ["ជំពូក", "មេរៀន", "តេស្ត"];
+  const stats = v => v.map((n, i) => `<li><b>${km(n)}</b><span>${words[i]}</span></li>`).join("");
+
+  async function count(card) {
+    const res = await fetch(card.getAttribute("href"), { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const page = new DOMParser().parseFromString(await res.text(), "text/html");
+    let chapters = 0, lessons = 0, tests = 0;
+    page.querySelectorAll("section.chapter").forEach(sec => {
+      let found = 0;
+      sec.querySelectorAll("h3").forEach(h => {
+        const list = h.nextElementSibling;
+        const n = list && list.matches("ul") ? list.querySelectorAll("a[href]").length : 0;
+        if (h.textContent.trim() === "មេរៀន") lessons += n;
+        if (h.textContent.trim() === "តេស្ត") tests += n;
+        found += n;
+      });
+      if (found) chapters++;
+    });
+    return [chapters, lessons, tests];
+  }
+
+  const cards = [...document.querySelectorAll(".card")];
+  try {
+    const all = await Promise.all(cards.map(count));
+    cards.forEach((card, i) => {
+      const has = all[i].some(n => n > 0);
+      card.classList.toggle("empty", !has);
+      const title = card.querySelector("h2").outerHTML;
+      card.innerHTML = title + (has ? `<ul class="stats">${stats(all[i])}</ul>` : '<span class="soon">ឆាប់ៗនេះ</span>');
+    });
+    document.querySelector(".total").innerHTML = stats([0, 1, 2].map(k => all.reduce((sum, v) => sum + v[k], 0)));
+  } catch (e) {
+    console.warn("Could not update the counts", e);
+  }
+})();
+</script>
 </body>
 </html>

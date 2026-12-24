@@ -124,13 +124,11 @@
     let chapters = 0, lessons = 0, tests = 0;
     page.querySelectorAll("section.chapter").forEach(sec => {
       let found = 0;
-      sec.querySelectorAll("h3").forEach(h => {
-        const list = h.nextElementSibling;
-        const n = list && list.matches("ul") ? list.querySelectorAll("a[href]").length : 0;
-        if (h.textContent.trim() === "មេរៀន") lessons += n;
-        if (h.textContent.trim() === "តេស្ត") tests += n;
-        found += n;
-      });
+      const l = sec.querySelectorAll("ul.lessons a[href]").length;
+      const t = sec.querySelectorAll("ul.tests a[href]").length;
+      lessons += l;
+      tests += t;
+      found += l + t;
       if (found) chapters++;
     });
     return [chapters, lessons, tests];

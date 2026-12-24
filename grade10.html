@@ -72,6 +72,19 @@
   .lesson h4 { margin:14px 0 8px; color:var(--muted); font-size:.95rem; }
   .items:empty::after { content:"ឆាប់ៗនេះ"; color:var(--muted); font-size:.88rem; }
   .items a { background:#fff; }
+  #ch1 { --c:#1d4ed8; }
+  #ch2 { --c:#047857; }
+  #ch3 { --c:#6f42c1; }
+  #ch4 { --c:#c2410c; }
+  #ch5 { --c:#be185d; }
+  #ch6 { --c:#0f766e; }
+  #ch7 { --c:#1b3a8a; }
+  #ch8 { --c:#9a3412; }
+  #ch9 { --c:#7c3aed; }
+  .lesson:not(:has(li)) { padding:6px 18px; }
+  .lesson:not(:has(li)) h4, .lesson:not(:has(li)) ul { display:none; }
+  .lesson:not(:has(li)) h3 { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin:4px 0; font-weight:400; }
+  .lesson:not(:has(li)) h3::after { content:"ឆាប់ៗនេះ"; color:var(--muted); background:#eef1f5; border-radius:30px; padding:0 14px; font-size:.85rem; }
   @media (prefers-reduced-motion:reduce) { .items a { transition:none; } }
 </style>
 </head>
@@ -89,12 +102,12 @@
     <h1>ថ្នាក់ទី១០</h1>
     <p>មេរៀន និងតេស្តគណិតវិទ្យា</p>
   </header>
-  <div class="jump"><a href="#ch1">ជំពូកទី១</a><a href="#ch2">ជំពូកទី២</a><a href="#ch3">ជំពូកទី៣</a></div>
+  <div class="jump"><a href="#ch1">ជំពូកទី១</a><a href="#ch2">ជំពូកទី២</a><a href="#ch3">ជំពូកទី៣</a><a href="#ch4">ជំពូកទី៤</a><a href="#ch5">ជំពូកទី៥</a><a href="#ch6">ជំពូកទី៦</a><a href="#ch7">ជំពូកទី៧</a><a href="#ch8">ជំពូកទី៨</a><a href="#ch9">ជំពូកទី៩</a></div>
   <section class="chapter" id="ch1">
-    <h2>ជំពូកទី១</h2>
+    <h2>ជំពូកទី១៖ ពហុធា</h2>
     <div class="lesson">
-      <h3>មេរៀនទី១</h3>
-      <p>មេរៀន៖ <span class="soon">ឆាប់ៗនេះ</span></p>
+      <h3>មេរៀនទី១៖ ពហុធា</h3>
+      <ul class="items lessons"></ul>
       <h4>តេស្ត</h4>
       <ul class="items tests">
         <li><a href="/g10-lectures/G10-CH1-L1-Quiz1.html" target="_blank" rel="noopener">តេស្តទី១</a></li>
@@ -104,7 +117,7 @@
     </div>
     <div class="lesson">
       <h3>មេរៀនទី២៖ ប្រមាណវិធីចែកពហុធា</h3>
-      <p>មេរៀន៖ <span class="soon">ឆាប់ៗនេះ</span></p>
+      <ul class="items lessons"></ul>
       <h4>តេស្ត</h4>
       <ul class="items tests">
         <li><a href="/g10-lectures/G10-CH1-L2-Quiz1.html" target="_blank" rel="noopener">តេស្តទី១</a></li>
@@ -114,11 +127,40 @@
     </div>
   </section>
   <section class="chapter" id="ch2">
-    <h2>ជំពូកទី២</h2>
-    <p><span class="soon">ឆាប់ៗនេះ</span></p>
+    <h2>ជំពូកទី២៖ តក្កវិទ្យា សំណុំ និងចំនួន</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ តក្កវិទ្យា</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ សំណុំ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៣៖ ចំនួន</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
   </section>
   <section class="chapter" id="ch3">
-    <h2>ជំពូកទី៣</h2>
+    <h2>ជំពូកទី៣៖ សមីការនិងវិសមីការ</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ សមីការដឺក្រេទី២ មានមួយអញ្ញាត</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ សមីការអសនិទាននិងសមីការដឺក្រេលំដាប់ខ្ពស់</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
     <div class="lesson">
       <h3>មេរៀនទី៣៖ ប្រព័ន្ធសមីការ</h3>
       <ul class="items lessons">
@@ -129,6 +171,132 @@
         <li><a href="/g10-lectures/G10-CH3-L3-Quiz1.html" target="_blank" rel="noopener">តេស្តទី១</a></li>
         <li><a href="/g10-lectures/G10-CH3-L3-Quiz2.html" target="_blank" rel="noopener">តេស្តទី២</a></li>
       </ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៤៖ វិសមីការនិងប្រព័ន្ធវិសមីការ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </section>
+  <section class="chapter" id="ch4">
+    <h2>ជំពូកទី៤៖ ធរណីមាត្រក្នុងប្លង់</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ កូអរដោនេនៃចំណុច</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ សមីការបន្ទាត់</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៣៖ សមីការរង្វង់</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៤៖ ការដោះស្រាយវិសមីការតាមក្រាប</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </section>
+  <section class="chapter" id="ch5">
+    <h2>ជំពូកទី៥៖ ផលធៀបត្រីកោណមាត្រ</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ ផលធៀបត្រីកោណមាត្រ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ ការអនុវត្តផលធៀបត្រីកោណ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </section>
+  <section class="chapter" id="ch6">
+    <h2>ជំពូកទី៦៖ អនុគមន៍</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ អនុគមន៍និងក្រាបអនុគមន៍</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ អនុគមន៍ដឺក្រេទី២</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៣៖ អនុគមន៍សនិទាននិងអសនិទាន</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </section>
+  <section class="chapter" id="ch7">
+    <h2>ជំពូកទី៧៖ ស្ថិតិ</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ បំណែងចែកប្រេកង់និងការតាងក្រាប</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ រង្វាស់ទីតាំង</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </section>
+  <section class="chapter" id="ch8">
+    <h2>ជំពូកទី៨៖ វ៉ិចទ័រក្នុងប្លង់</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ វ៉ិចទ័រនិងប្រមាណវិធីលើវ៉ិចទ័រ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ ការអនុវត្តវ៉ិចទ័រ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </section>
+  <section class="chapter" id="ch9">
+    <h2>ជំពូកទី៩៖ ការបំប្លែងរូបក្នុងប្លង់</h2>
+    <div class="lesson">
+      <h3>មេរៀនទី១៖ ការបំប្លែងកិល</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២៖ ការបំប្លែងឆ្លុះ</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៣៖ ការបំប្លែងវិល</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៤៖ ការបំប្លែងចាំង</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
     </div>
   </section>
 </main>

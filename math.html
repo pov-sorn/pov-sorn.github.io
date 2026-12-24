@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>គណិតវិទ្យា | Pov Sorn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap">
 <style>
   :root { --text:#3d4144; --muted:#6f777d; --line:#e4e6e8; --link:#1f6f94; --bg:#fff; }
   * { box-sizing:border-box; }
@@ -39,7 +40,31 @@
     .avatar { margin:0 auto; }
   }
 </style>
-<style>.single { max-width:1000px; margin:0 auto; padding:36px 20px 0; min-height:60vh; } li { margin:4px 0; } .soon { color:var(--muted); }</style>
+<style>
+  body { background:#f6f8fb; }
+  nav { background:#fff; position:sticky; top:0; z-index:5; }
+  .single { max-width:1000px; margin:0 auto; padding:24px 20px 0; min-height:60vh; }
+  .hero { color:#fff; border-radius:18px; padding:28px 32px; margin:8px 0 20px;
+          background:linear-gradient(135deg,#1b3a8a,#6f42c1 60%,#c2410c); }
+  .hero h1 { margin:0; font-size:2rem; line-height:1.6; }
+  .hero p { margin:0; opacity:.9; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0; padding:0; list-style:none; text-align:center; }
+  .stats b { display:block; font-size:1.5rem; line-height:1.4; }
+  .stats span { font-size:.85rem; }
+  .total { margin:0 0 20px; }
+  .total li { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .total b { color:#6f42c1; }
+  .grades { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); }
+  .card { display:block; background:#fff; border:1px solid var(--line); border-top:5px solid var(--c);
+          border-radius:14px; padding:16px 18px; color:var(--text); transition:transform .15s, box-shadow .15s; }
+  .card:hover, .card:focus-visible { text-decoration:none; transform:translateY(-3px); box-shadow:0 8px 20px rgba(27,58,138,.13); }
+  .card h2 { margin:0 0 10px; border:0; padding:0; color:var(--c); line-height:1.8; }
+  .card .stats b { color:var(--c); }
+  .card.empty { --c:#9aa3ad; }
+  .soon { display:inline-block; color:var(--muted); background:#eef1f5; border-radius:30px; padding:2px 14px; font-size:.88rem; }
+  .card.empty .soon { margin:12px 0 13px; }
+  @media (prefers-reduced-motion:reduce) { .card { transition:none; } }
+</style>
 </head>
 <body>
 
@@ -50,15 +75,37 @@
 </div></nav>
 
 <main class="single">
-  <h1 class="title">គណិតវិទ្យា</h1>
-  <ul>
-    <li><a href="grade7.html">ថ្នាក់ទី៧</a></li>
-    <li><a href="grade8.html">ថ្នាក់ទី៨</a></li>
-    <li><a href="grade9.html">ថ្នាក់ទី៩</a></li>
-    <li><a href="grade10.html">ថ្នាក់ទី១០</a></li>
-    <li><a href="grade11.html">ថ្នាក់ទី១១</a></li>
-    <li><a href="grade12.html">ថ្នាក់ទី១២</a></li>
-  </ul>
+  <header class="hero">
+    <h1>គណិតវិទ្យា</h1>
+    <p>ថ្នាក់ទី៧ ដល់ទី១២</p>
+  </header>
+  <ul class="stats total"><li><b>២</b><span>ជំពូក</span></li><li><b>១</b><span>មេរៀន</span></li><li><b>៤</b><span>តេស្ត</span></li></ul>
+  <div class="grades">
+    <a class="card empty" href="grade7.html">
+      <h2>ថ្នាក់ទី៧</h2>
+      <span class="soon">ឆាប់ៗនេះ</span>
+    </a>
+    <a class="card empty" href="grade8.html">
+      <h2>ថ្នាក់ទី៨</h2>
+      <span class="soon">ឆាប់ៗនេះ</span>
+    </a>
+    <a class="card empty" href="grade9.html">
+      <h2>ថ្នាក់ទី៩</h2>
+      <span class="soon">ឆាប់ៗនេះ</span>
+    </a>
+    <a class="card" style="--c:#6f42c1" href="grade10.html">
+      <h2>ថ្នាក់ទី១០</h2>
+      <ul class="stats "><li><b>២</b><span>ជំពូក</span></li><li><b>១</b><span>មេរៀន</span></li><li><b>៤</b><span>តេស្ត</span></li></ul>
+    </a>
+    <a class="card empty" href="grade11.html">
+      <h2>ថ្នាក់ទី១១</h2>
+      <span class="soon">ឆាប់ៗនេះ</span>
+    </a>
+    <a class="card empty" href="grade12.html">
+      <h2>ថ្នាក់ទី១២</h2>
+      <span class="soon">ឆាប់ៗនេះ</span>
+    </a>
+  </div>
 </main>
 
 <footer>&copy; 2026 Pov Sorn</footer>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ថ្នាក់ទី៧ | Pov Sorn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap">
 <style>
   :root { --text:#3d4144; --muted:#6f777d; --line:#e4e6e8; --link:#1f6f94; --bg:#fff; }
   * { box-sizing:border-box; }
@@ -39,7 +40,54 @@
     .avatar { margin:0 auto; }
   }
 </style>
-<style>.single { max-width:1000px; margin:0 auto; padding:36px 20px 0; min-height:60vh; } li { margin:4px 0; } .soon { color:var(--muted); }</style>
+<style>
+  body { background:#f6f8fb; }
+  nav { background:#fff; position:sticky; top:0; z-index:5; }
+  .single { max-width:1000px; margin:0 auto; padding:24px 20px 0; min-height:60vh; }
+  .hero { color:#fff; border-radius:18px; padding:28px 32px; margin:8px 0 20px;
+          background:linear-gradient(135deg,#1b3a8a,#6f42c1 60%,#c2410c); }
+  .hero h1 { margin:0; font-size:2rem; line-height:1.6; }
+  .hero p { margin:0; opacity:.9; }
+  .jump { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px; }
+  .jump a { background:#fff; border:1px solid var(--line); border-radius:30px; padding:4px 18px; }
+  .chapter { --c:#1d4ed8; background:#fff; border:1px solid var(--line); border-top:5px solid var(--c);
+             border-radius:14px; padding:16px 24px 22px; margin:0 0 20px; scroll-margin-top:70px;
+             box-shadow:0 4px 14px rgba(27,58,138,.07); }
+  #ch2 { --c:#047857; }
+  #ch3 { --c:#6f42c1; }
+  .chapter h2 { margin:0 0 8px; border:0; padding:0; color:var(--c); line-height:1.8; }
+  .chapter h3 { margin:16px 0 8px; color:var(--muted); font-size:1rem; }
+  .items { list-style:none; margin:0; padding:0; display:grid; gap:10px;
+           grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+  .items a { display:flex; justify-content:space-between; align-items:center; gap:10px; height:100%;
+             padding:12px 16px; border:1px solid var(--line); border-radius:10px; color:var(--text);
+             transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .items a::after { content:"↗"; color:var(--c); font-weight:700; }
+  .items a:hover, .items a:focus-visible { text-decoration:none; border-color:var(--c);
+             transform:translateY(-2px); box-shadow:0 6px 16px rgba(27,58,138,.12); }
+  .soon { display:inline-block; color:var(--muted); background:#eef1f5; border-radius:30px;
+          padding:2px 14px; font-size:.88rem; }
+  .lesson { border:1px solid var(--line); border-left:4px solid var(--c); border-radius:10px; background:#fafbfd; padding:8px 18px 18px; margin-top:12px; }
+  .lesson h3 { margin:6px 0 10px; color:var(--text); font-size:1.08rem; line-height:1.8; }
+  .lesson h4 { margin:14px 0 8px; color:var(--muted); font-size:.95rem; }
+  .items:empty::after { content:"ឆាប់ៗនេះ"; color:var(--muted); font-size:.88rem; }
+  .items a { background:#fff; }
+  #ch1 { --c:#1d4ed8; }
+  #ch2 { --c:#047857; }
+  #ch3 { --c:#6f42c1; }
+  #ch4 { --c:#c2410c; }
+  #ch5 { --c:#be185d; }
+  #ch6 { --c:#0f766e; }
+  #ch7 { --c:#1b3a8a; }
+  #ch8 { --c:#9a3412; }
+  #ch9 { --c:#7c3aed; }
+  .lesson:not(:has(li)) { padding:6px 18px; }
+  .lesson:not(:has(li)) h4, .lesson:not(:has(li)) ul { display:none; }
+  .lesson:not(:has(li)) h3 { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin:4px 0; font-weight:400; }
+  .lesson:not(:has(li)) h3::after { content:"ឆាប់ៗនេះ"; color:var(--muted); background:#eef1f5; border-radius:30px; padding:0 14px; font-size:.85rem; }
+  @media (prefers-reduced-motion:reduce) { .items a { transition:none; } }
+</style>
+<style>.lesson-list { --c:#0f766e; } .lesson-list .lesson { background:#fff; }</style>
 </head>
 <body>
 
@@ -51,8 +99,144 @@
 
 <main class="single">
   <p><a href="math.html">← គណិតវិទ្យា</a></p>
-  <h1 class="title">ថ្នាក់ទី៧</h1>
-  <p><span class="soon">ឆាប់ៗនេះ</span></p>
+  <header class="hero">
+    <h1>ថ្នាក់ទី៧</h1>
+    <p>មេរៀន និងតេស្តគណិតវិទ្យា</p>
+  </header>
+  <div class="lesson-list">
+    <div class="lesson">
+      <h3>មេរៀនទី១</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៣</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៤</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៥</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៦</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៧</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៨</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី៩</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១០</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១១</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១២</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៣</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៤</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៥</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៦</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៧</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៨</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី១៩</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២០</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២១</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+    <div class="lesson">
+      <h3>មេរៀនទី២២</h3>
+      <ul class="items lessons"></ul>
+      <h4>តេស្ត</h4>
+      <ul class="items tests"></ul>
+    </div>
+  </div>
 </main>
 
 <footer>&copy; 2026 Pov Sorn</footer>

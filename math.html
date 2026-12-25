@@ -121,16 +121,12 @@
     const res = await fetch(card.getAttribute("href"), { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
     const page = new DOMParser().parseFromString(await res.text(), "text/html");
-    let chapters = 0, lessons = 0, tests = 0;
-    page.querySelectorAll("section.chapter").forEach(sec => {
-      let found = 0;
-      const l = sec.querySelectorAll("ul.lessons a[href]").length;
-      const t = sec.querySelectorAll("ul.tests a[href]").length;
-      lessons += l;
-      tests += t;
-      found += l + t;
-      if (found) chapters++;
-    });
+    const links = (root, sel) => root.querySelectorAll(sel).length;
+    const lessons = links(page, "ul.lessons a[href]");
+    const tests = links(page, "ul.tests a[href]");
+    const sections = [...page.querySelectorAll("section.chapter")];
+    const chapters = sections.filter(s => links(s, "ul.lessons a[href], ul.tests a[href]")).length;
+    card.dataset.noChapters = sections.length ? "" : "1";
     return [chapters, lessons, tests];
   }
 
@@ -141,7 +137,7 @@
       const has = all[i].some(n => n > 0);
       card.classList.toggle("empty", !has);
       const title = card.querySelector("h2").outerHTML;
-      card.innerHTML = title + (has ? `<ul class="stats">${stats(all[i])}</ul>` : '<span class="soon">ឆាប់ៗនេះ</span>');
+      card.innerHTML = title + (has ? `<ul class="stats"${card.dataset.noChapters ? ' style="grid-template-columns:repeat(2,1fr)"' : ""}>${card.dataset.noChapters ? stats(all[i]).replace(/^<li>.*?<\/li>/, "") : stats(all[i])}</ul>` : '<span class="soon">ឆាប់ៗនេះ</span>');
     });
     document.querySelector(".total").innerHTML = stats([0, 1, 2].map(k => all.reduce((sum, v) => sum + v[k], 0)));
   } catch (e) {

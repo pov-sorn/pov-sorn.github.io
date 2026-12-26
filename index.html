@@ -38,6 +38,10 @@
   .about { padding:24px 30px; }
   h2 { margin:0 0 8px; font-size:1.35rem; color:var(--violet); }
   .about p { margin:0; }
+  .education { margin-top:18px; }
+  .education ul { list-style:none; margin:0; padding:0; }
+  .education li { border-left:4px solid var(--violet); padding:2px 0 2px 16px; margin-top:12px; }
+  .education li + li { border-color:var(--teal); }
   .topics { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; padding:0; list-style:none; }
   .topics li { border-radius:18px; padding:18px 20px; color:#fff; font-weight:600; background:linear-gradient(135deg,var(--a),var(--b)); }
   .topics span { display:block; font-size:1.7rem; }
@@ -72,6 +76,14 @@
     <p>I am a <strong>Master's student in Data Science</strong> at the Institute of Technology of Cambodia (ITC).
     My work is on <strong>Khmer natural language processing</strong> and language AI for low-resource languages,
     with a focus on <strong>mathematical reasoning</strong>.</p>
+  </section>
+
+  <section class="card-box about education">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>Master's student in Data Science</strong><br>Institute of Technology of Cambodia (ITC)</li>
+      <li><strong>Bachelor's degree in Mathematics</strong><br>Royal University of Phnom Penh</li>
+    </ul>
   </section>
 
   <ul class="topics">

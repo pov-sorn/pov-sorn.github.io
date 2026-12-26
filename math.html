@@ -4,65 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>គណិតវិទ្យា | SORN Pov</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Khmer:wght@400;700&display=swap">
 <style>
-  :root { --text:#3d4144; --muted:#6f777d; --line:#e4e6e8; --link:#1f6f94; --bg:#fff; }
+  :root { --ink:#1f2540; --muted:#5f6783; --line:#e3e6f2; --blue:#1d4ed8; --violet:#6d28d9; --pink:#be185d; --orange:#c2410c; --teal:#0f766e; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-         font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Khmer", sans-serif; }
-  a { color:var(--link); text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  nav { border-bottom:1px solid var(--line); }
-  nav div, .page, footer { max-width:1000px; margin:0 auto; padding-left:20px; padding-right:20px; }
-  nav div { display:flex; flex-wrap:wrap; gap:6px 24px; padding-top:14px; padding-bottom:14px; }
-  nav a { color:var(--text); }
-  nav a:first-child { font-weight:700; margin-right:12px; }
-  nav div { font-size:.95rem; }
-  .page { display:grid; grid-template-columns:220px 1fr; gap:48px; padding-top:36px; }
-  aside { align-self:start; }
-  .avatar { width:170px; height:170px; border-radius:50%; border:1px solid var(--line);
-            background:#eef3f5; display:grid; place-items:center; overflow:hidden;
-            font-size:44px; color:var(--link); position:relative; }
-  .avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  aside h1 { font-size:1.35rem; margin:16px 0 4px; }
-  aside p { margin:2px 0; color:var(--muted); font-size:.92rem; }
-  aside ul { list-style:none; padding:0; margin:14px 0; font-size:.92rem; }
-  h1.title { font-size:2rem; margin:0 0 16px; }
-  h2 { font-size:1.35rem; border-bottom:1px solid var(--line); padding-bottom:6px; margin:36px 0 14px; }
-  main > section:first-child h2 { margin-top:0; }
-  h3 { font-size:1.05rem; margin:20px 0 2px; }
-  h3 + p { margin-top:4px; }
-  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:16px; padding-bottom:24px;
-           color:var(--muted); font-size:.85rem; }
-  @media (max-width:720px) {
-    .page { grid-template-columns:1fr; gap:24px; }
-    aside { text-align:center; }
-    .avatar { margin:0 auto; }
-  }
-</style>
-<style>
-  body { background:#f6f8fb; }
-  nav { background:#fff; position:sticky; top:0; z-index:5; }
-  .single { max-width:1000px; margin:0 auto; padding:24px 20px 0; min-height:60vh; }
-  .hero { color:#fff; border-radius:18px; padding:28px 32px; margin:8px 0 20px;
-          background:linear-gradient(135deg,#1b3a8a,#6f42c1 60%,#c2410c); }
-  .hero h1 { margin:0; font-size:2rem; line-height:1.6; }
-  .hero p { margin:0; opacity:.9; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; color:var(--ink);
+         font:16px/1.7 Inter,-apple-system,"Segoe UI",Roboto,"Noto Sans Khmer",sans-serif;
+         background:radial-gradient(900px 500px at 0% 0%,#e3ebff,transparent 70%),radial-gradient(800px 500px at 100% 20%,#fde8f3,transparent 70%),#f7f8fd; }
+  a { color:var(--blue); text-decoration:none; }
+  nav { background:rgba(255,255,255,.92); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  nav::before { content:""; display:block; height:4px; background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--orange),var(--teal)); }
+  nav div { max-width:1040px; margin:0 auto; padding:10px 20px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.95rem; }
+  nav a { color:var(--ink); border-radius:30px; padding:3px 14px; }
+  nav a:first-child { font-weight:800; margin-right:auto; padding-left:0; }
+  nav a:not(:first-child):hover, nav a[aria-current] { background:linear-gradient(135deg,var(--blue),var(--violet)); color:#fff; }
+  main { width:100%; max-width:1040px; margin:0 auto; padding:28px 20px 0; flex:1; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:28px 20px; }
+  .hero { position:relative; overflow:hidden; color:#fff; border-radius:22px; margin-bottom:22px;
+          background:linear-gradient(120deg,#1b3a8a,#6d28d9 55%,#be185d); box-shadow:0 14px 34px rgba(76,29,149,.22); }
+  .card-box, .card { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 6px 18px rgba(31,37,64,.07); }
+  .hero { padding:36px 38px; }
+  .hero::after { content:"π  ∑  √  ∫  Δ"; position:absolute; right:30px; bottom:8px; font-size:3rem; opacity:.18; white-space:pre; }
+  .hero h1 { margin:0; font-size:2.3rem; line-height:1.8; }
+  .hero p { margin:0; font-size:1.05rem; }
   .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0; padding:0; list-style:none; text-align:center; }
-  .stats b { display:block; font-size:1.5rem; line-height:1.4; }
+  .stats b { display:block; font-size:1.55rem; line-height:1.5; }
   .stats span { font-size:.85rem; }
-  .total { margin:0 0 20px; }
-  .total li { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; }
-  .total b { color:#6f42c1; }
-  .grades { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); }
-  .card { display:block; background:#fff; border:1px solid var(--line); border-top:5px solid var(--c);
-          border-radius:14px; padding:16px 18px; color:var(--text); transition:transform .15s, box-shadow .15s; }
-  .card:hover, .card:focus-visible { text-decoration:none; transform:translateY(-3px); box-shadow:0 8px 20px rgba(27,58,138,.13); }
-  .card h2 { margin:0 0 10px; border:0; padding:0; color:var(--c); line-height:1.8; }
+  .total { gap:16px; margin-bottom:22px; }
+  .total li { border-radius:18px; padding:14px; color:#fff; background:linear-gradient(135deg,#1d4ed8,#4338ca); }
+  .total li:nth-child(2) { background:linear-gradient(135deg,#0f766e,#047857); }
+  .total li:nth-child(3) { background:linear-gradient(135deg,#be185d,#c2410c); }
+  .grades { display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+  .card { display:block; overflow:hidden; color:var(--ink); transition:transform .15s, box-shadow .15s; }
+  .card:hover, .card:focus-visible { transform:translateY(-4px); box-shadow:0 14px 28px rgba(31,37,64,.16); }
+  .card h2 { margin:0; padding:12px 20px; color:#fff; font-size:1.3rem; line-height:1.9;
+             background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#111 30%)); }
+  .card h2::after { content:"→"; float:right; }
+  .card .stats { padding:16px 14px; }
   .card .stats b { color:var(--c); }
-  .card.empty { --c:#9aa3ad !important; }
-  .soon { display:inline-block; color:var(--muted); background:#eef1f5; border-radius:30px; padding:2px 14px; font-size:.88rem; }
-  .card.empty .soon { margin:12px 0 13px; }
+  .card .soon { display:block; width:max-content; margin:28px auto; color:var(--c); border-radius:30px; padding:2px 18px;
+                background:color-mix(in srgb,var(--c) 10%,#fff); font-size:.9rem; }
   @media (prefers-reduced-motion:reduce) { .card { transition:none; } }
 </style>
 </head>
@@ -71,10 +52,10 @@
 <nav><div>
   <a href="index.html">SORN Pov (សន ពៅ)</a>
   <a href="index.html">About</a>
-  <a href="math.html">គណិតវិទ្យា</a>
+  <a href="math.html" aria-current="page">គណិតវិទ្យា</a>
 </div></nav>
 
-<main class="single">
+<main>
   <header class="hero">
     <h1>គណិតវិទ្យា</h1>
     <p>ថ្នាក់ទី៧ ដល់ទី១២</p>

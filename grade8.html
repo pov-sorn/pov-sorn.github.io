@@ -85,6 +85,19 @@
   .to-top { position:fixed; right:18px; bottom:18px; width:46px; height:46px; border-radius:50%; border:0; cursor:pointer;
             font-size:1.3rem; color:#fff; background:var(--g); box-shadow:0 8px 20px rgba(31,37,64,.3); }
   @media (max-width:560px) { .grade-switch { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; } .grade-switch a { padding:2px 4px; } }
+  .items.tests { counter-reset:test; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; }
+  .items.tests li { counter-increment:test; }
+  .items.tests a { flex-direction:column; justify-content:flex-start; gap:8px; padding:16px 10px 14px; text-align:center; font-weight:700;
+                   border:1px solid color-mix(in srgb, var(--c) 28%, #fff); border-radius:16px;
+                   background:linear-gradient(165deg, #fff 45%, color-mix(in srgb, var(--c) 12%, #fff)); }
+  .items.tests a::before { content:counter(test, cambodian); display:grid; place-items:center; width:46px; height:46px; border-radius:50%;
+                   font-size:1.25rem; line-height:1; color:#fff; background:var(--c); box-shadow:0 0 0 5px color-mix(in srgb, var(--c) 16%, #fff); }
+  .items.tests a::after { content:"▶ ចាប់ផ្ដើម"; font-size:.8rem; border-radius:30px; padding:1px 14px; color:var(--c);
+                   border:1px solid var(--c); background:#fff; }
+  .items.tests a:hover, .items.tests a:focus-visible { background:var(--c); color:#fff; transform:translateY(-4px); }
+  .items.tests a:hover::before, .items.tests a:focus-visible::before { background:#fff; color:var(--c); }
+  .items.tests a:hover::after, .items.tests a:focus-visible::after { color:var(--c); background:#fff; }
+  @media (prefers-reduced-motion:reduce) { .items.tests a:hover { transform:none; } }
 </style>
 </head>
 <body>

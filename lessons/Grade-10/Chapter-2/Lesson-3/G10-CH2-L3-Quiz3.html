@@ -3253,7 +3253,7 @@ window.QuartoSupport = function () {
         var score=0, chips='';
         for(var i=1;i<=10;i++){ var r=res[i]; if(r) score++; chips+='<span class="chip '+(r===true?'ok':(r===false?'no':''))+'">'+i+'</span>'; }
         var msg= score>=9?'ល្អប្រសើរណាស់!':score>=7?'ល្អ!':score>=5?'មធ្យម សូមរៀនបន្ថែម':'សូមព្យាយាមបន្ថែមទៀត';
-        box.innerHTML='<div class="bigscore">'+score+' / 10</div><div class="bar"><i id="barfill"></i></div><div class="chips">'+chips+'</div><p class="kk">'+msg+'</p><button class="retry" onclick="location.reload()">↻ ធ្វើម្តងទៀត</button>';
+        box.innerHTML='<div class="bigscore">'+score+' / 10</div><div class="bar"><i id="barfill"></i></div><div class="chips">'+chips+'</div><p class="kk">'+msg+'</p><button class="retry" onclick="location.replace(location.pathname+location.search)">↻ ធ្វើម្តងទៀត</button>';
         setTimeout(function(){ var f=document.getElementById('barfill'); if(f) f.style.width=(score*10)+'%'; },100);
         if(score>=8) confetti(80);
       }

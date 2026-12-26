@@ -26,6 +26,7 @@
 
   const lessons = [...main.querySelectorAll(".lesson")];
   if (!lessons.length) return;
+  lessons.forEach(l => { l.querySelector("h3").dataset.n = km([...l.parentElement.querySelectorAll(":scope > .lesson")].indexOf(l) + 1); });
   const chapters = [...main.querySelectorAll("section.chapter")];
 
   /* totals in the banner */

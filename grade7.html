@@ -98,6 +98,27 @@
   .items.tests a:hover::before, .items.tests a:focus-visible::before { background:#fff; color:var(--c); }
   .items.tests a:hover::after, .items.tests a:focus-visible::after { color:var(--c); background:#fff; }
   @media (prefers-reduced-motion:reduce) { .items.tests a:hover { transform:none; } }
+  .lesson { border:1px solid color-mix(in srgb, var(--c) 22%, #fff); border-radius:18px; margin-top:16px; background:#fff;
+            box-shadow:0 6px 18px rgba(31,37,64,.07); transition:box-shadow .2s; }
+  .lesson:has(li):hover { box-shadow:0 12px 28px rgba(31,37,64,.13); }
+  .lesson h3 { display:flex; align-items:center; gap:12px; }
+  .lesson h3::before { content:attr(data-n); flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+            font-size:1.05rem; line-height:1; color:#fff; background:linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 65%, #111)); }
+  .lesson:has(li) h3 { margin:-8px -18px 14px; padding:12px 18px; border-bottom:1px solid color-mix(in srgb, var(--c) 18%, #fff);
+            border-radius:17px 17px 0 0; background:linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, #fff), #fff); }
+  .lesson:not(:has(li)) { padding:8px 14px; box-shadow:none; }
+  .lesson:not(:has(li)) h3 { justify-content:flex-start; }
+  .lesson:not(:has(li)) h3::before { width:32px; height:32px; color:var(--c); background:color-mix(in srgb, var(--c) 12%, #fff); }
+  .lesson:not(:has(li)) h3::after { margin-left:auto; }
+  .items.lessons { grid-template-columns:1fr; }
+  .items.lessons a { padding:14px 16px; font-weight:700; border-radius:14px; background:color-mix(in srgb, var(--c) 9%, #fff); }
+  .items.lessons a::before { content:"📖"; font-size:1.5rem; }
+  .items.lessons a { justify-content:flex-start; }
+  .items.lessons a::after { content:"អាន →"; margin-left:auto; flex:none; white-space:nowrap; font-size:.85rem; color:#fff; background:var(--c);
+            border-radius:30px; padding:2px 16px; }
+  .items.lessons a:hover, .items.lessons a:focus-visible { background:var(--c); color:#fff; }
+  .items.lessons a:hover::after, .items.lessons a:focus-visible::after { color:var(--c); background:#fff; }
+  .items.lessons:empty::after { content:"📖 មេរៀន៖ ឆាប់ៗនេះ"; justify-self:start; border:1px dashed var(--line); border-radius:30px; padding:0 14px; }
 </style>
 </head>
 <body>

@@ -24,6 +24,25 @@
   document.body.append(up);
   addEventListener("scroll", () => { up.hidden = scrollY < 500; }, { passive: true });
 
+  /* best score on each test box (saved by quiz.js) */
+  const style = el("style");
+  style.textContent = ".items.tests a.done::after{content:'✓ ' attr(data-score);color:#fff;background:#15803d;border-color:#15803d}" +
+    ".items.tests a.done:hover::after,.items.tests a.done:focus-visible::after{color:#15803d;background:#fff}";
+  document.head.append(style);
+  function scores() {
+    main.querySelectorAll("ul.tests a").forEach(a => {
+      let s = null;
+      try { s = JSON.parse(localStorage.getItem("quiz:" + decodeURI(new URL(a.href).pathname))); } catch (e) {}
+      if (!s) return;
+      a.classList.add("done");
+      a.dataset.score = km(s.best) + "/" + km(s.total);
+      a.title = "ពិន្ទុល្អបំផុត " + a.dataset.score;
+    });
+  }
+  scores();
+  addEventListener("storage", scores);
+  addEventListener("pageshow", scores);
+
   const lessons = [...main.querySelectorAll(".lesson")];
   if (!lessons.length) return;
   lessons.forEach(l => { l.querySelector("h3").dataset.n = km([...l.parentElement.querySelectorAll(":scope > .lesson")].indexOf(l) + 1); });
